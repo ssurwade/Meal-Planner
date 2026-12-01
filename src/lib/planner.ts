@@ -39,10 +39,18 @@ export function itemMatches(itemName: string, ing: Ingredient): boolean {
   });
 }
 
-/** Ingredients in the pantry-staple list are assumed at home (exact name match, so "pepper" ≠ bell peppers). */
+/**
+ * Is this ingredient on the "already at home" list?
+ * Matches the exact name, or an at-home entry that's *more* specific than the ingredient
+ * ("brown basmati rice" covers Basmati rice). Never the other way round, so the
+ * spice "pepper" doesn't cover Bell peppers.
+ */
 export function isStaple(ing: Ingredient, staples: string[]): boolean {
   const names = [ing.name, ...(ing.aliases ?? [])].map(normalize);
-  return staples.some((s) => names.includes(normalize(s)));
+  return staples.some((s) => {
+    const have = normalize(s);
+    return names.some((n) => n === have || containsPhrase(have, n));
+  });
 }
 
 export function itemsUsedBy(recipe: Recipe, items: PantryItem[]): PantryItem[] {

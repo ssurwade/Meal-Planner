@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildShoppingList, countLines, formatQty, generatePlan, itemMatches, swapSlot, type PlanInput } from './planner';
+import { buildShoppingList, countLines, formatQty, generatePlan, isStaple, itemMatches, swapSlot, type PlanInput } from './planner';
 import { recipes, recipesById } from './recipes';
 import type { PantryItem, Preferences } from './types';
 
@@ -113,6 +113,20 @@ describe('single-use items', () => {
     const plan = [{ day: 'Mon', recipeId: 'feta-stuffed-peppers', skipped: [] }];
     const list = buildShoppingList(plan, { ...input, items: [] });
     expect(list.flatMap((a) => a.items).map((i) => i.name)).toContain('Bell peppers');
+  });
+});
+
+describe('isStaple', () => {
+  const rice = { name: 'Basmati rice', qty: 1, unit: '', aisle: 'Pantry and cans' as const, aliases: ['rice'] };
+  const peppers = { name: 'Bell peppers', qty: 1, unit: '', aisle: 'Produce' as const, aliases: ['capsicum'] };
+  it('matches exact names, aliases and more specific at-home entries', () => {
+    expect(isStaple(rice, ['rice'])).toBe(true);
+    expect(isStaple(rice, ['brown basmati rice'])).toBe(true);
+    expect(isStaple(rice, ['Basmati Rice'])).toBe(true);
+  });
+  it('does not let a broader word cover a specific ingredient', () => {
+    expect(isStaple(peppers, ['pepper'])).toBe(false);
+    expect(isStaple(rice, ['basmati'])).toBe(false);
   });
 });
 

@@ -10,7 +10,7 @@ interface Props {
   onClose: () => void;
 }
 
-/** Ingredient list for a planned dinner, marking what's already in the fridge or pantry. */
+/** Ingredient list for a planned dinner, marking what's in the fridge, already at home, or to buy. */
 export function RecipeDialog({ recipeId, onClose }: Props) {
   const { state } = useAppState();
   const recipe = recipeId ? recipesById.get(recipeId) : undefined;
@@ -31,7 +31,7 @@ export function RecipeDialog({ recipeId, onClose }: Props) {
                   <span className={styles.name}>{ing.name}</span>
                   <span className={styles.qty}>{formatQty(ing.qty, ing.unit)}</span>
                   <span className={`${styles.badge} ${inFridge ? styles.fridge : staple ? styles.pantry : styles.buy}`}>
-                    {inFridge ? 'In fridge' : staple ? 'Pantry' : 'To buy'}
+                    {inFridge ? 'In fridge' : staple ? 'At home' : 'To buy'}
                   </span>
                 </li>
               );

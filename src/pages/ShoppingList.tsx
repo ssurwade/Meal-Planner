@@ -117,9 +117,9 @@ export function ShoppingList() {
         </section>
       ))}
       <div className={styles.pantry}>
-        Assumed in your pantry: {state.staples.length ? joinList(state.staples) : 'nothing'}.{' '}
+        Already at home: {state.staples.length ? joinList(state.staples) : 'nothing yet'}.{' '}
         <button type="button" className={styles.pantryEdit} onClick={() => setPantryOpen(true)}>
-          Edit<span className="visually-hidden"> pantry staples</span>
+          Edit<span className="visually-hidden"> what’s already at home</span>
         </button>
       </div>
 

@@ -4,7 +4,12 @@ import { Dialog } from './Dialog';
 import { Segmented } from './Segmented';
 import styles from './PantryDialog.module.css';
 
-const COMMON = ['salt', 'pepper', 'oil', 'cumin', 'garlic', 'onion', 'basmati rice', 'soy sauce', 'stock cubes', 'paprika', 'chopped tomatoes', 'lemon'];
+/** Long-keeping things people commonly have; tap to mark as at home. */
+const COMMON = [
+  'salt', 'pepper', 'oil', 'cumin', 'paprika', 'soy sauce',
+  'garlic', 'onion', 'lemon', 'eggs', 'basmati rice', 'pasta',
+  'chickpeas', 'chopped tomatoes', 'stock cubes',
+];
 
 interface Props {
   open: boolean;
@@ -13,7 +18,7 @@ interface Props {
   onSave: (staples: string[]) => void;
 }
 
-/** Choose what's always at home, so it never lands on the shopping list. */
+/** Edit what's already at home (keeps a while), so the planner uses it and the list leaves it off. */
 export function PantryDialog({ open, staples, onClose, onSave }: Props) {
   const inputId = useId();
   const [draft, setDraft] = useState(staples);
@@ -30,8 +35,11 @@ export function PantryDialog({ open, staples, onClose, onSave }: Props) {
 
   function addCustom(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const s = custom.trim().toLowerCase();
-    if (s && !draft.includes(s)) setDraft((d) => [...d, s]);
+    const added = custom
+      .split(',')
+      .map((x) => x.trim().toLowerCase())
+      .filter(Boolean);
+    setDraft((d) => [...d, ...added.filter((x, i) => !d.includes(x) && added.indexOf(x) === i)]);
     setCustom('');
   }
 
@@ -39,7 +47,7 @@ export function PantryDialog({ open, staples, onClose, onSave }: Props) {
     <Dialog
       open={open}
       onClose={onClose}
-      title="Pantry staples"
+      title="Already at home"
       footer={
         <Button
           block
@@ -48,16 +56,16 @@ export function PantryDialog({ open, staples, onClose, onSave }: Props) {
             onClose();
           }}
         >
-          Save staples
+          Save
         </Button>
       }
     >
-      <p className={styles.help}>We assume these are at home and leave them off the list.</p>
+      <p className={styles.help}>Things that keep, like cans, rice and spices. Tap to add or remove. Dinners can use them, and they stay off your shopping list.</p>
       <div className={styles.grid}>
         {chunk(options, 3).map((row) => (
           <Segmented
             key={row.join()}
-            label="Pantry staples"
+            label="Already at home"
             options={row.map((s) => ({ value: s, label: s }))}
             isPressed={(s) => draft.includes(s)}
             onChange={toggle}
@@ -66,14 +74,14 @@ export function PantryDialog({ open, staples, onClose, onSave }: Props) {
       </div>
       <form className={styles.add} onSubmit={addCustom}>
         <label htmlFor={inputId} className={styles.label}>
-          Add another staple
+          Add something else
         </label>
         <div className={styles.addRow}>
           <input
             id={inputId}
             value={custom}
             onChange={(e) => setCustom(e.target.value)}
-            placeholder="e.g. butter"
+            placeholder="e.g. feta, frozen peas"
             className={styles.input}
           />
           <Button type="submit" variant="secondary">

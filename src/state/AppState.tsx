@@ -38,6 +38,7 @@ const initialState: AppState = {
 type Action =
   | { type: 'addItem'; name: string; amount: string }
   | { type: 'removeItem'; id: number }
+  | { type: 'clearItems' }
   | { type: 'setSpoils'; id: number; spoils: Freshness }
   | { type: 'setPrefs'; prefs: Preferences }
   | { type: 'setStaples'; staples: string[] }
@@ -68,6 +69,8 @@ function reducer(state: AppState, action: Action): AppState {
       };
     case 'removeItem':
       return { ...state, items: state.items.filter((i) => i.id !== action.id) };
+    case 'clearItems':
+      return { ...state, items: [] };
     case 'setSpoils':
       return {
         ...state,

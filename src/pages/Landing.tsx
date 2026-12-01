@@ -28,7 +28,7 @@ const steps = [
   },
   {
     title: 'Get 3–5 dinners',
-    body: "Real recipes that share ingredients, so half a bunch of cilantro gets used, not tossed. Swap any meal you don't fancy.",
+    body: "Dinners that share ingredients, so half a bunch of cilantro gets used, not tossed. Swap any meal you don't fancy.",
   },
   {
     title: 'Shop once',
@@ -39,8 +39,8 @@ const steps = [
 const differentiators: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'bookCheck',
-    title: 'Real, tested recipes',
-    body: 'Every dinner links to its source recipe. Nothing is made up by AI.',
+    title: 'Only buy what’s missing',
+    body: 'Anything in your fridge or already at home stays off the list, and repeats are added up across meals.',
   },
   {
     icon: 'calendar',
@@ -88,7 +88,7 @@ export function Landing() {
             <p className={styles.eyebrow}>A weekly dinner planner for couples</p>
             <h1 className={styles.heroTitle}>Dinners built around what's about to go off.</h1>
             <p className={styles.heroLede}>
-              List the perishables in your fridge. We plan 3–5 real, tested dinners that use the soonest-to-spoil
+              List the perishables in your fridge. We plan 3–5 dinners that use the soonest-to-spoil
               first, plus one shopping list for only what's missing.
             </p>
             <ButtonLink to="/app" className={styles.heroCta}>

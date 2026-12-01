@@ -29,8 +29,13 @@
   padding: 0;
 }
 
-.count {
+.countRow {
   margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.count {
   font-size: 13px;
   font-weight: 600;
   color: var(--color-text-muted);
@@ -108,4 +113,56 @@
   border-radius: var(--radius-lg);
   font-size: 15px;
   color: var(--color-text-muted);
+}
+
+.textButton {
+  min-height: 32px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  text-decoration: underline;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.textButton:hover {
+  color: var(--color-link-hover);
+}
+
+.home {
+  flex-shrink: 0;
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.homeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.homeTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+.homeHelp {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+.homeChips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.homeChips span {
+  background: var(--color-surface);
+  text-transform: capitalize;
 }

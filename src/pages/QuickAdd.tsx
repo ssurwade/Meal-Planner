@@ -2,6 +2,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { Button, ButtonLink } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { MobileScreen, screenText } from '../components/MobileScreen';
+import { PantryDialog } from '../components/PantryDialog';
 import { PreferencesDialog, preferenceTags } from '../components/PreferencesDialog';
 import { Segmented } from '../components/Segmented';
 import { Tag } from '../components/Tag';
@@ -18,6 +19,7 @@ export function QuickAdd() {
   const { items, prefs } = state;
   const [draft, setDraft] = useState('');
   const [prefsOpen, setPrefsOpen] = useState(false);
+  const [homeOpen, setHomeOpen] = useState(false);
 
   function addItem(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -82,9 +84,22 @@ export function QuickAdd() {
         </div>
       }
     >
-      <p className={styles.count} aria-live="polite">
-        {items.length} {items.length === 1 ? 'item' : 'items'}
-      </p>
+      <div className={styles.countRow}>
+        <p className={styles.count} aria-live="polite">
+          {items.length} {items.length === 1 ? 'item' : 'items'}
+        </p>
+        {items.length > 0 && (
+          <button
+            type="button"
+            className={styles.textButton}
+            onClick={() => {
+              if (window.confirm('Clear all items from your list?')) dispatch({ type: 'clearItems' });
+            }}
+          >
+            Clear list
+          </button>
+        )}
+      </div>
       {items.length === 0 && (
         <p className={styles.empty}>Nothing yet. Start with whatever you'd hate to throw away this week.</p>
       )}
@@ -110,6 +125,38 @@ export function QuickAdd() {
           />
         </div>
       ))}
+
+      <section className={styles.home} aria-labelledby="home-title">
+        <div className={styles.homeHead}>
+          <h2 id="home-title" className={styles.homeTitle}>
+            Already at home
+          </h2>
+          <button type="button" className={styles.textButton} onClick={() => setHomeOpen(true)}>
+            Add or edit<span className="visually-hidden"> what's already at home</span>
+          </button>
+        </div>
+        <p className={styles.homeHelp}>
+          Things that keep, like rice, cans and spices. Dinners can use them and they stay off your shopping list.
+        </p>
+        {state.staples.length > 0 ? (
+          <ul className={styles.homeChips}>
+            {state.staples.map((s) => (
+              <li key={s}>
+                <Tag>{s}</Tag>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={styles.homeHelp}>Nothing added yet.</p>
+        )}
+      </section>
+
+      <PantryDialog
+        open={homeOpen}
+        staples={state.staples}
+        onClose={() => setHomeOpen(false)}
+        onSave={(staples) => dispatch({ type: 'setStaples', staples })}
+      />
 
       <PreferencesDialog
         open={prefsOpen}

@@ -20,7 +20,7 @@ function i(name: string, qty: number, unit: string, aisle: Aisle, aliases?: stri
 // Shared ingredient definitions so the same item aggregates across meals.
 const chickenThighs = (q = 500) => i('Chicken thighs', q, 'g', M, ['chicken']);
 const spinach = (q = 1) => i('Spinach', q, 'bag', P, ['baby spinach']);
-const cilantro = (q = 0.5) => i('Cilantro', q, 'bunch', P, ['coriander']);
+const cilantro = (q = 0.5) => i('Cilantro', q, 'bunch', P, ['coriander', 'dhania']);
 const yogurt = (q = 150) => i('Greek yogurt', q, 'g', D, ['yogurt', 'yoghurt', 'greek yoghurt']);
 const peppers = (q = 2) => i('Bell peppers', q, '', P, ['capsicum', 'red pepper']);
 const garlic = (q = 1) => i('Garlic', q, 'head', P);
@@ -46,10 +46,19 @@ const stock = (q = 1) => i('Stock cubes', q, '', C, ['stock', 'stock cube']);
 const soy = (q = 1) => i('Soy sauce', q, 'bottle', C);
 const ginger = (q = 1) => i('Fresh ginger', q, 'thumb', P, ['ginger']);
 const springOnions = (q = 1) => i('Spring onions', q, 'bunch', P, ['scallions', 'green onions']);
+// Indian pantry and produce
+const paneer = (q = 225) => i('Paneer', q, 'g', D);
+const garamMasala = (q = 1) => i('Garam masala', q, 'jar', C);
+const turmeric = (q = 1) => i('Turmeric', q, 'jar', C, ['haldi']);
+const chilliPowder = (q = 1) => i('Chilli powder', q, 'jar', C, ['red chilli powder', 'mirchi']);
+const greenChillies = (q = 2) => i('Green chillies', q, '', P, ['green chilli', 'hari mirch']);
+const frozenPeas = (q = 200) => i('Frozen peas', q, 'g', F, ['peas', 'matar']);
+const potatoes = (q = 500) => i('Potatoes', q, 'g', P, ['potato', 'aloo']);
 
 export const recipes: Recipe[] = [
   {
     id: 'chicken-garlic-spinach-rice',
+    cuisine: 'everyday',
     name: 'Chicken thighs with garlicky spinach and rice',
     minutes: 35,
     contains: [],
@@ -57,6 +66,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'chicken-spinach-orzo',
+    cuisine: 'italian',
     name: 'Spinach and chicken orzo',
     minutes: 30,
     contains: ['dairy'],
@@ -64,6 +74,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'chicken-fajitas',
+    cuisine: 'mexican',
     name: 'Chicken fajitas with cilantro yogurt',
     minutes: 30,
     contains: ['dairy'],
@@ -71,6 +82,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'chicken-tacos-slaw',
+    cuisine: 'mexican',
     name: 'Chicken tacos with pepper slaw',
     minutes: 25,
     contains: [],
@@ -78,6 +90,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'chickpea-spinach-curry',
+    cuisine: 'indian',
     name: 'Chickpea and spinach curry',
     minutes: 35,
     contains: ['dairy'],
@@ -85,6 +98,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'spinach-chickpea-flatbreads',
+    cuisine: 'mediterranean',
     name: 'Spinach and chickpea flatbreads',
     minutes: 25,
     contains: ['dairy'],
@@ -92,6 +106,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'feta-stuffed-peppers',
+    cuisine: 'mediterranean',
     name: 'Feta-stuffed peppers',
     minutes: 40,
     contains: ['dairy'],
@@ -99,6 +114,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'pepper-feta-frittata',
+    cuisine: 'italian',
     name: 'Pepper and feta frittata',
     minutes: 30,
     contains: ['dairy'],
@@ -106,6 +122,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'shakshuka',
+    cuisine: 'mediterranean',
     name: 'Shakshuka with feta and cilantro',
     minutes: 30,
     contains: ['dairy'],
@@ -113,6 +130,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'mushroom-stroganoff',
+    cuisine: 'everyday',
     name: 'Mushroom stroganoff',
     minutes: 25,
     contains: ['dairy'],
@@ -120,6 +138,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'creamy-mushroom-pasta',
+    cuisine: 'italian',
     name: 'Creamy mushroom and spinach pasta',
     minutes: 20,
     contains: ['dairy'],
@@ -127,6 +146,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'salmon-lemon-yogurt',
+    cuisine: 'everyday',
     name: 'Salmon with lemon yogurt and broccoli',
     minutes: 25,
     contains: ['fish', 'dairy'],
@@ -134,6 +154,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'beef-broccoli',
+    cuisine: 'east-asian',
     name: 'Beef and broccoli stir-fry',
     minutes: 25,
     contains: ['beef'],
@@ -141,6 +162,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'beef-chili',
+    cuisine: 'mexican',
     name: 'Beef and pepper chili',
     minutes: 50,
     contains: ['beef'],
@@ -148,6 +170,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'pork-fried-rice',
+    cuisine: 'east-asian',
     name: 'Pork and broccoli fried rice',
     minutes: 20,
     contains: ['pork'],
@@ -155,6 +178,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'courgette-pea-risotto',
+    cuisine: 'italian',
     name: 'Zucchini and pea risotto',
     minutes: 40,
     contains: ['dairy'],
@@ -162,6 +186,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'kale-bean-soup',
+    cuisine: 'everyday',
     name: 'Kale and white bean soup',
     minutes: 35,
     contains: [],
@@ -169,6 +194,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'halloumi-traybake',
+    cuisine: 'mediterranean',
     name: 'Halloumi and summer veg traybake',
     minutes: 35,
     contains: ['dairy'],
@@ -176,6 +202,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'carrot-lentil-soup',
+    cuisine: 'everyday',
     name: 'Carrot and red lentil soup',
     minutes: 35,
     contains: ['dairy'],
@@ -183,6 +210,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'gnocchi-bake',
+    cuisine: 'italian',
     name: 'Tomato, spinach and mozzarella gnocchi bake',
     minutes: 30,
     contains: ['dairy'],
@@ -190,10 +218,116 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'egg-fried-rice-veg',
+    cuisine: 'east-asian',
     name: 'Veggie egg fried rice',
     minutes: 20,
     contains: [],
     ingredients: [eggs(3), rice(200), carrots(2), i('Frozen peas', 150, 'g', F, ['peas']), springOnions(), soy()],
+  },
+  // ---- Everyday Indian dinners ----
+  {
+    id: 'palak-paneer',
+    cuisine: 'indian',
+    name: 'Palak paneer',
+    minutes: 35,
+    contains: ['dairy'],
+    ingredients: [spinach(2), paneer(), onion(), tomatoesCan(), garlic(), ginger(), greenChillies(), garamMasala(), cream(50), i('Flatbreads', 4, '', B, ['naan', 'roti', 'chapati'])],
+  },
+  {
+    id: 'chana-masala',
+    cuisine: 'indian',
+    name: 'Chana masala with rice',
+    minutes: 35,
+    contains: [],
+    ingredients: [chickpeas(2), onion(2), tomatoesCan(), garlic(), ginger(), greenChillies(), garamMasala(), turmeric(), cilantro(), rice(150)],
+  },
+  {
+    id: 'dal-tadka',
+    cuisine: 'indian',
+    name: 'Dal tadka with jeera rice',
+    minutes: 40,
+    contains: [],
+    ingredients: [i('Toor dal', 200, 'g', C, ['dal', 'yellow lentils', 'arhar dal']), onion(), cherryTomatoes(200), garlic(), greenChillies(), turmeric(), chilliPowder(), cilantro(), rice(150)],
+  },
+  {
+    id: 'aloo-gobi',
+    cuisine: 'indian',
+    name: 'Aloo gobi with roti',
+    minutes: 35,
+    contains: [],
+    ingredients: [potatoes(), i('Cauliflower', 1, '', P, ['gobi']), onion(), cherryTomatoes(200), ginger(), turmeric(), garamMasala(), cilantro(), i('Flatbreads', 4, '', B, ['naan', 'roti', 'chapati'])],
+  },
+  {
+    id: 'chicken-curry',
+    cuisine: 'indian',
+    name: 'Home-style chicken curry',
+    minutes: 40,
+    contains: ['dairy'],
+    ingredients: [chickenThighs(), onion(2), tomatoesCan(), yogurt(100), garlic(), ginger(), garamMasala(), turmeric(), chilliPowder(), cilantro(), rice(150)],
+  },
+  {
+    id: 'egg-curry',
+    cuisine: 'indian',
+    name: 'Egg curry with rice',
+    minutes: 30,
+    contains: [],
+    ingredients: [eggs(), onion(), tomatoesCan(), garlic(), ginger(), turmeric(), garamMasala(), cilantro(), rice(150)],
+  },
+  {
+    id: 'rajma-chawal',
+    cuisine: 'indian',
+    name: 'Rajma chawal',
+    minutes: 40,
+    contains: [],
+    ingredients: [i('Kidney beans', 2, 'can', C, ['rajma']), onion(), tomatoesCan(), garlic(), ginger(), garamMasala(), cilantro(), rice(150)],
+  },
+  {
+    id: 'matar-paneer',
+    cuisine: 'indian',
+    name: 'Matar paneer',
+    minutes: 30,
+    contains: ['dairy'],
+    ingredients: [paneer(), frozenPeas(), onion(), tomatoesCan(), ginger(), garlic(), garamMasala(), turmeric(), i('Flatbreads', 4, '', B, ['naan', 'roti', 'chapati'])],
+  },
+  {
+    id: 'veg-pulao-raita',
+    cuisine: 'indian',
+    name: 'Vegetable pulao with raita',
+    minutes: 30,
+    contains: ['dairy'],
+    ingredients: [rice(250), carrots(2), frozenPeas(150), onion(), peppers(1), yogurt(200), garamMasala(), cilantro()],
+  },
+  {
+    id: 'bhindi-masala',
+    cuisine: 'indian',
+    name: 'Bhindi masala with dal',
+    minutes: 35,
+    contains: [],
+    ingredients: [i('Okra', 400, 'g', P, ['bhindi', 'ladies fingers']), onion(), cherryTomatoes(200), turmeric(), chilliPowder(), i('Red lentils', 150, 'g', C, ['masoor dal', 'lentils']), cilantro()],
+  },
+  {
+    id: 'keema-matar',
+    cuisine: 'indian',
+    name: 'Keema matar',
+    minutes: 35,
+    contains: [],
+    ingredients: [i('Lamb mince', 500, 'g', M, ['mutton mince', 'keema']), frozenPeas(), onion(), tomatoesCan(), garlic(), ginger(), garamMasala(), cilantro(), i('Flatbreads', 4, '', B, ['naan', 'roti', 'chapati'])],
+  },
+  {
+    id: 'fish-curry',
+    cuisine: 'indian',
+    name: 'Coconut fish curry',
+    minutes: 30,
+    contains: ['fish'],
+    ingredients: [i('White fish fillets', 400, 'g', M, ['fish', 'cod', 'basa']), i('Coconut milk', 1, 'can', C), onion(), cherryTomatoes(200), garlic(), ginger(), turmeric(), greenChillies(), cilantro(), rice(150)],
+  },
+  {
+    id: 'mushroom-masala',
+    cuisine: 'indian',
+    name: 'Mushroom and pepper masala',
+    minutes: 25,
+    contains: [],
+    ingredients: [mushrooms(400), peppers(), onion(), tomatoesCan(), garlic(), ginger(), garamMasala(), cilantro(), i('Flatbreads', 4, '', B, ['naan', 'roti', 'chapati'])],
   },
 ];
 

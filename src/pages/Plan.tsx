@@ -8,6 +8,7 @@ import { RecipeDialog } from '../components/RecipeDialog';
 import { Tag } from '../components/Tag';
 import { countLines, itemsUsedBy } from '../lib/planner';
 import { recipesById } from '../lib/recipes';
+import { CUISINE_LABELS } from '../lib/types';
 import { useAppState } from '../state/AppState';
 import styles from './Plan.module.css';
 
@@ -69,6 +70,12 @@ export function Plan() {
             <span>{slot.day}</span>
             <span aria-hidden="true">·</span>
             <span>{recipe.minutes} min</span>
+            {recipe.cuisine !== 'everyday' && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{CUISINE_LABELS[recipe.cuisine]}</span>
+              </>
+            )}
           </div>
           <h2 className={styles.name}>{recipe.name}</h2>
           {uses.length > 0 && (

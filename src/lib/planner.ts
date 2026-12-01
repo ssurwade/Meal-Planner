@@ -82,29 +82,57 @@ export function isSingleUse(ing: Ingredient): boolean {
 }
 
 /**
- * Score a recipe given what the rest of the plan already uses.
- * Using a not-yet-covered item earns 3× its urgency; sharing a splittable item
- * the plan already uses earns a little; each thing to buy costs a little.
+ * Planner weights. Going-off items dominate: using a "today" item (3 × 3 = 9) beats
+ * both a favourite cuisine (5) and the most an at-home bonus can add (3), so
+ * preferences steer the choice between dinners without leaving food to spoil.
  */
-function score(recipe: Recipe, items: PantryItem[], covered: Set<number>, staples: string[]): number {
+export const WEIGHTS = {
+  /** × urgency, for each going-off item the plan doesn't use yet. */
+  goingOff: 3,
+  /** × urgency, for sharing a splittable item another dinner already uses. */
+  shared: 0.25,
+  /** Per ingredient you'd have to buy. */
+  toBuy: 0.4,
+  /** Per ingredient already at home... */
+  atHome: 0.6,
+  /** ...up to this much per dinner, so spice-heavy dishes don't win on spices alone. */
+  atHomeCap: 3,
+  /** Once per dinner in a favourite cuisine. */
+  cuisine: 5,
+};
+
+/**
+ * Score a recipe given what the rest of the plan already uses and the person's preferences.
+ */
+export function score(
+  recipe: Recipe,
+  items: PantryItem[],
+  covered: Set<number>,
+  staples: string[],
+  prefs: Pick<Preferences, 'cuisines'>,
+): number {
   let s = 0;
   let toBuy = 0;
+  let atHome = 0;
   for (const ing of recipe.ingredients) {
     const matched = items.filter((it) => itemMatches(it.name, ing));
     if (matched.length === 0) {
-      if (!isStaple(ing, staples)) toBuy += 1;
+      if (isStaple(ing, staples)) atHome += 1;
+      else toBuy += 1;
       continue;
     }
     const fresh = matched.filter((it) => !covered.has(it.id));
     if (fresh.length > 0) {
-      fresh.forEach((it) => (s += URGENCY[it.spoils] * 3));
+      fresh.forEach((it) => (s += URGENCY[it.spoils] * WEIGHTS.goingOff));
     } else if (isSingleUse(ing)) {
       toBuy += 1; // already eaten by another dinner: buy more
     } else {
-      matched.forEach((it) => (s += URGENCY[it.spoils] * 0.25));
+      matched.forEach((it) => (s += URGENCY[it.spoils] * WEIGHTS.shared));
     }
   }
-  return s - toBuy * 0.4;
+  s += Math.min(atHome * WEIGHTS.atHome, WEIGHTS.atHomeCap);
+  if (prefs.cuisines.includes(recipe.cuisine)) s += WEIGHTS.cuisine;
+  return s - toBuy * WEIGHTS.toBuy;
 }
 
 /** Sort key for cooking order: dinners using today-items come before week-items. */
@@ -138,7 +166,7 @@ export function generatePlan({ items, prefs, staples, catalog }: PlanInput): Pla
   while (chosen.length < prefs.dinners) {
     const ranked = pool
       .filter((r) => !chosen.includes(r))
-      .map((r) => ({ r, s: score(r, items, covered, staples) }))
+      .map((r) => ({ r, s: score(r, items, covered, staples, prefs) }))
       .sort((a, b) => b.s - a.s || a.r.minutes - b.r.minutes);
     if (ranked.length === 0) break;
     const pick = ranked[0].r;
@@ -171,7 +199,7 @@ export function swapSlot(plan: PlanSlot[], index: number, input: PlanInput): Pla
   if (candidates.length === 0) return plan;
 
   const best = candidates
-    .map((r) => ({ r, s: score(r, items, covered, staples) }))
+    .map((r) => ({ r, s: score(r, items, covered, staples, prefs) }))
     .sort((a, b) => b.s - a.s || a.r.minutes - b.r.minutes)[0].r;
 
   return plan.map((s, i) => (i === index ? { ...s, recipeId: best.id, skipped } : s));

@@ -42,10 +42,22 @@ export const EXCLUSION_LABELS: Record<Exclusion, string> = {
   dairy: 'No dairy',
 };
 
+export type Cuisine = 'indian' | 'mexican' | 'italian' | 'mediterranean' | 'east-asian' | 'everyday';
+
+export const CUISINE_LABELS: Record<Cuisine, string> = {
+  indian: 'Indian',
+  mexican: 'Mexican',
+  italian: 'Italian',
+  mediterranean: 'Mediterranean',
+  'east-asian': 'East Asian',
+  everyday: 'Everyday',
+};
+
 export interface Recipe {
   id: string;
   name: string;
   minutes: number;
+  cuisine: Cuisine;
   /** Ingredients a recipe contains that a preference can exclude. */
   contains: Exclusion[];
   ingredients: Ingredient[];
@@ -56,6 +68,8 @@ export interface Preferences {
   /** null = any length. */
   maxMinutes: 30 | 40 | 60 | null;
   exclude: Exclusion[];
+  /** Cuisines to favour. A preference, not a filter: going-off items still come first. */
+  cuisines: Cuisine[];
 }
 
 export interface PlanSlot {

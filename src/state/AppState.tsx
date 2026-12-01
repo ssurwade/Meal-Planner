@@ -28,7 +28,7 @@ const initialState: AppState = {
     { id: 5, name: 'Bell peppers', amount: '2', spoils: 'week' },
   ],
   nextId: 6,
-  prefs: { dinners: 4, maxMinutes: 40, exclude: ['pork'] },
+  prefs: { dinners: 4, maxMinutes: 40, exclude: ['pork'], cuisines: [] },
   staples: DEFAULT_STAPLES,
   plan: null,
   planKey: null,
@@ -51,12 +51,9 @@ function inputOf(s: AppState): PlanInput {
   return { items: s.items, prefs: s.prefs, staples: s.staples, catalog: recipes };
 }
 
-/**
- * Inputs that should trigger a fresh plan. Pantry staples are left out on purpose:
- * editing them only changes the shopping list, so swaps and ticks survive.
- */
-export function planKeyOf(s: Pick<AppState, 'items' | 'prefs'>): string {
-  return JSON.stringify([s.items.map((i) => [i.name, i.spoils]), s.prefs]);
+/** Inputs that should trigger a fresh plan: going-off items, preferences and what's at home. */
+export function planKeyOf(s: Pick<AppState, 'items' | 'prefs' | 'staples'>): string {
+  return JSON.stringify([s.items.map((i) => [i.name, i.spoils]), s.prefs, [...s.staples].sort()]);
 }
 
 function reducer(state: AppState, action: Action): AppState {
@@ -81,7 +78,8 @@ function reducer(state: AppState, action: Action): AppState {
     case 'setStaples':
       return { ...state, staples: action.staples };
     case 'makePlan':
-      return { ...state, plan: generatePlan(inputOf(state)), planKey: planKeyOf(state), checked: [] };
+      // Ticks are kept: if the new plan still needs a ticked item, it's still bought.
+      return { ...state, plan: generatePlan(inputOf(state)), planKey: planKeyOf(state) };
     case 'swap':
       if (!state.plan) return state;
       return { ...state, plan: swapSlot(state.plan, action.index, inputOf(state)) };
@@ -101,7 +99,9 @@ function load(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return initialState;
-    return { ...initialState, ...(JSON.parse(raw) as Partial<AppState>) };
+    const saved = JSON.parse(raw) as Partial<AppState>;
+    // Merge prefs field by field so settings added in later versions get their defaults.
+    return { ...initialState, ...saved, prefs: { ...initialState.prefs, ...saved.prefs } };
   } catch {
     return initialState;
   }

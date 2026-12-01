@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { buildShoppingList, countLines, formatQty, generatePlan, isStaple, itemMatches, swapSlot, type PlanInput } from './planner';
+import {
+  buildShoppingList,
+  countLines,
+  formatQty,
+  generatePlan,
+  isStaple,
+  itemMatches,
+  score,
+  swapSlot,
+  WEIGHTS,
+  type PlanInput,
+} from './planner';
 import { recipes, recipesById } from './recipes';
 import type { PantryItem, Preferences } from './types';
 
@@ -10,7 +21,7 @@ const items: PantryItem[] = [
   { id: 4, name: 'Greek yogurt', amount: '½ tub', spoils: 'soon' },
   { id: 5, name: 'Bell peppers', amount: '2', spoils: 'week' },
 ];
-const prefs: Preferences = { dinners: 4, maxMinutes: 40, exclude: ['pork'] };
+const prefs: Preferences = { dinners: 4, maxMinutes: 40, exclude: ['pork'], cuisines: [] };
 const input: PlanInput = { items, prefs, staples: ['salt', 'pepper', 'oil', 'cumin'], catalog: recipes };
 
 const ing = (name: string, aliases?: string[]) => ({ name, qty: 1, unit: '', aisle: 'Produce' as const, aliases });
@@ -62,6 +73,38 @@ describe('generatePlan', () => {
   it('honours dairy exclusion', () => {
     const p = generatePlan({ ...input, prefs: { ...prefs, exclude: ['dairy'] } });
     p.forEach((s) => expect(recipesById.get(s.recipeId)!.contains).not.toContain('dairy'));
+  });
+});
+
+describe('preferences', () => {
+  it('favours a chosen cuisine while still using every going-off item', () => {
+    const plan = generatePlan({ ...input, prefs: { ...prefs, cuisines: ['indian'] } });
+    const picked = plan.map((s) => recipesById.get(s.recipeId)!);
+    expect(picked.filter((r) => r.cuisine === 'indian').length).toBeGreaterThanOrEqual(3);
+    const used = new Set(items.filter((it) => picked.some((r) => r.ingredients.some((g) => itemMatches(it.name, g)))).map((i) => i.id));
+    expect(used.size).toBe(items.length);
+  });
+
+  it('does not let a cuisine preference outweigh a today item', () => {
+    // Only Mexican is favoured, but nothing Mexican uses the spinach that spoils today.
+    const only = [{ id: 1, name: 'Spinach', amount: '', spoils: 'today' as const }];
+    const plan = generatePlan({ ...input, items: only, prefs: { ...prefs, dinners: 3, cuisines: ['mexican'] } });
+    const first = recipesById.get(plan[0].recipeId)!;
+    expect(first.ingredients.some((g) => itemMatches('Spinach', g))).toBe(true);
+  });
+
+  it('prefers dinners that use what is already at home', () => {
+    const r = recipesById.get('chana-masala')!;
+    const none = score(r, [], new Set(), [], { cuisines: [] });
+    const some = score(r, [], new Set(), ['chickpeas', 'basmati rice', 'garam masala', 'turmeric'], { cuisines: [] });
+    expect(some).toBeGreaterThan(none);
+  });
+
+  it('caps the at-home bonus', () => {
+    const r = recipesById.get('chana-masala')!;
+    const all = r.ingredients.map((g) => g.name);
+    const capped = score(r, [], new Set(), all, { cuisines: [] });
+    expect(capped).toBeCloseTo(WEIGHTS.atHomeCap);
   });
 });
 

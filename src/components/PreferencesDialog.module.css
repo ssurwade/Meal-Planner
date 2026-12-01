@@ -12,3 +12,8 @@
   font-size: 14px;
   font-weight: 600;
 }
+.hint {
+  margin-top: -4px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}

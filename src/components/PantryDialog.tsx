@@ -6,7 +6,8 @@ import styles from './PantryDialog.module.css';
 
 /** Long-keeping things people commonly have; tap to mark as at home. */
 const COMMON = [
-  'salt', 'pepper', 'oil', 'cumin', 'paprika', 'soy sauce',
+  'salt', 'pepper', 'oil', 'cumin', 'turmeric', 'garam masala',
+  'chilli powder', 'paprika', 'soy sauce',
   'garlic', 'onion', 'lemon', 'eggs', 'basmati rice', 'pasta',
   'chickpeas', 'chopped tomatoes', 'stock cubes',
 ];

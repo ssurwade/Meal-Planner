@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { EXCLUSION_LABELS, type Exclusion, type Preferences } from '../lib/types';
+import { CUISINE_LABELS, EXCLUSION_LABELS, type Cuisine, type Exclusion, type Preferences } from '../lib/types';
 import { Button } from './Button';
 import { Dialog } from './Dialog';
 import { Segmented } from './Segmented';
@@ -11,10 +11,12 @@ export function preferenceTags(p: Preferences): string[] {
     `${p.dinners} dinners`,
     p.maxMinutes ? `Under ${p.maxMinutes} min` : 'Any length',
     ...p.exclude.map((e) => EXCLUSION_LABELS[e]),
+    ...(p.cuisines.length ? [`Prefers ${p.cuisines.map((c) => CUISINE_LABELS[c]).join(', ')}`] : []),
   ];
 }
 
 const EXCLUSIONS = Object.keys(EXCLUSION_LABELS) as Exclusion[];
+const CUISINES = (Object.keys(CUISINE_LABELS) as Cuisine[]).filter((c) => c !== 'everyday');
 
 interface Props {
   open: boolean;
@@ -28,6 +30,13 @@ export function PreferencesDialog({ open, prefs, onClose, onSave }: Props) {
   useEffect(() => {
     if (open) setDraft(prefs);
   }, [open, prefs]);
+
+  function toggleCuisine(c: Cuisine) {
+    setDraft((d) => ({
+      ...d,
+      cuisines: d.cuisines.includes(c) ? d.cuisines.filter((x) => x !== c) : [...d.cuisines, c],
+    }));
+  }
 
   function toggleExclusion(e: Exclusion) {
     setDraft((d) => ({
@@ -75,6 +84,19 @@ export function PreferencesDialog({ open, prefs, onClose, onSave }: Props) {
           value={draft.maxMinutes}
           onChange={(maxMinutes) => setDraft((d) => ({ ...d, maxMinutes }))}
         />
+      </fieldset>
+      <fieldset className={styles.field}>
+        <legend className={styles.legend}>Cuisines you enjoy most</legend>
+        <p className={styles.hint}>We'll favour these, but still use up what's going off first.</p>
+        {[CUISINES.slice(0, 3), CUISINES.slice(3)].map((row) => (
+          <Segmented
+            key={row.join()}
+            label="Cuisines you enjoy most"
+            options={row.map((c) => ({ value: c, label: CUISINE_LABELS[c] }))}
+            isPressed={(c) => draft.cuisines.includes(c)}
+            onChange={toggleCuisine}
+          />
+        ))}
       </fieldset>
       <fieldset className={styles.field}>
         <legend className={styles.legend}>Leave out</legend>

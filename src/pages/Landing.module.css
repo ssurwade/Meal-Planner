@@ -81,6 +81,9 @@
   color: var(--color-text-secondary);
   max-width: 520px;
 }
+.heroCta {
+  align-self: flex-start;
+}
 .smallPrint {
   font-size: 14px;
   color: var(--color-text-muted);

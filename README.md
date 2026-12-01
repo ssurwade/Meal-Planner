@@ -13,7 +13,7 @@ npm run build    # static build in dist/
 
 | Route        | Screen | Behaviour |
 | ------------ | ------ | --------- |
-| `#/`         | Landing page | Links into the planner. Email forms validate but **don't send anywhere yet** (no backend). |
+| `#/`         | Landing page | Explains the idea; every call to action opens the planner. |
 | `#/app`      | 1 · Quick-add | Add items (`mushrooms, 200 g`), set when each spoils, remove items, edit preferences (dinners per week, max cooking time, pork/beef/fish/dairy exclusions). |
 | `#/app/plan` | 2 · Weekly plan | Plan generated from your items and preferences. Swap cycles through alternatives for one day. Recipe shows ingredients marked *in fridge / pantry / to buy*. |
 | `#/app/list` | 3 · Shopping list | Built from the plan: leaves out fridge items and pantry staples, adds up repeats, groups by aisle. Tick items off, edit staples, copy or share. |
@@ -34,13 +34,13 @@ Item names match ingredients loosely ("peppers" → Bell peppers, "coriander" �
 ## Prototype limits
 
 - **Recipe catalog** (`src/lib/recipes.ts`) is ~20 placeholder dinners with ingredient lists, written for testing the planner. They are not tested or sourced recipes and have no method. The landing page promises "real, tested recipes", so replace this with a licensed, sourced set before launch.
-- **No backend**: no accounts, no waitlist storage, nothing shared between devices.
+- **No backend**: no accounts, nothing shared between devices.
 - **No quantity tracking**: the planner knows *whether* you have an item, not how much.
 
 ## Structure
 
 - `src/styles/tokens.css` – design tokens from the design canvas
-- `src/components/` – Button, Dialog, Segmented, FreshnessChip, Tag, Icon, MobileScreen, EmailSignupForm, preference/pantry/recipe dialogs
+- `src/components/` – Button, Dialog, Segmented, FreshnessChip, Tag, Icon, MobileScreen, preference/pantry/recipe dialogs
 - `src/state/AppState.tsx` – app state (reducer + `localStorage`), re-plans when items or preferences change
 - `src/lib/` – types, recipe catalog, planner, item parser
 

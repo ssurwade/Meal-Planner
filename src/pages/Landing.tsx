@@ -1,7 +1,6 @@
 import type { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ButtonAnchor } from '../components/Button';
-import { EmailSignupForm } from '../components/EmailSignupForm';
+import { ButtonLink } from '../components/Button';
 import { FreshnessChip } from '../components/FreshnessChip';
 import { Icon, type IconName } from '../components/Icon';
 import type { Freshness } from '../lib/types';
@@ -61,7 +60,7 @@ function scrollTo(id: string) {
     e.preventDefault();
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    el?.querySelector<HTMLElement>('input, h2')?.focus({ preventScroll: true });
+    el?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
   };
 }
 
@@ -77,12 +76,9 @@ export function Landing() {
           <a href="#how" className={styles.navLink} onClick={scrollTo('how')}>
             How it works
           </a>
-          <Link to="/app" className={styles.navLink}>
+          <ButtonLink to="/app" size="pill">
             Try the planner
-          </Link>
-          <ButtonAnchor href="#signup" size="pill" onClick={scrollTo('signup')}>
-            Get early access
-          </ButtonAnchor>
+          </ButtonLink>
         </nav>
       </header>
 
@@ -95,11 +91,11 @@ export function Landing() {
               List the perishables in your fridge. We plan 3–5 real, tested dinners that use the soonest-to-spoil
               first, plus one shopping list for only what's missing.
             </p>
-            <EmailSignupForm id="signup" />
-            <p className={styles.smallPrint}>
-              Early plans are put together by hand while we test the idea. No app to install.{' '}
-              <Link to="/app">Or try the prototype planner now</Link>.
-            </p>
+            <ButtonLink to="/app" className={styles.heroCta}>
+              Plan my dinners
+              <Icon name="arrowRight" />
+            </ButtonLink>
+            <p className={styles.smallPrint}>No sign-up and no app to install. Your list stays in this browser.</p>
           </div>
 
           <div className={styles.previewCard} aria-label="Example plan">
@@ -134,7 +130,9 @@ export function Landing() {
 
         <section id="how" className={styles.howBand}>
           <div className={styles.howInner}>
-            <h2 className={styles.sectionTitle}>How it works</h2>
+            <h2 className={styles.sectionTitle} tabIndex={-1}>
+              How it works
+            </h2>
             <ol className={styles.steps}>
               {steps.map((step, i) => (
                 <li key={step.title} className={styles.step}>
@@ -166,9 +164,12 @@ export function Landing() {
           <div className={styles.cta}>
             <h2 className={styles.ctaTitle}>Stop buying cilantro twice.</h2>
             <p className={styles.ctaLede}>
-              Join the early group and get your first week of dinners from what's already in your fridge.
+              Get your first week of dinners from what's already in your fridge.
             </p>
-            <EmailSignupForm tone="dark" />
+            <ButtonLink to="/app" variant="mint">
+              Plan my dinners
+              <Icon name="arrowRight" />
+            </ButtonLink>
           </div>
         </section>
       </main>

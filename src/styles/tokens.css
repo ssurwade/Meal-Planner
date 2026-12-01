@@ -1,0 +1,56 @@
+/* Design tokens — taken from the Use-It-Up design canvas. */
+:root {
+  /* Surfaces */
+  --color-bg: #fbfbf8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f5f1;
+  --color-ink: #15211b; /* also the dark CTA band */
+
+  /* Text */
+  --color-text: #15211b;
+  --color-text-secondary: #3f4d46;
+  --color-text-muted: #55635c;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-muted: #c9d3cd;
+
+  /* Brand */
+  --color-primary: #1f7a4d;
+  --color-primary-contrast: #ffffff;
+  --color-link: #1f6b43;
+  --color-link-hover: #15211b;
+  --color-mint: #7ed3a1;
+
+  /* Lines */
+  --color-border: #e1e6e2;
+  --color-border-subtle: #eef1ee;
+  --color-border-control: #d5dcd8;
+  --color-border-input: #b9c4be;
+  --color-border-input-dark: #4c5d54;
+
+  /* Freshness tones (how soon an item spoils) */
+  --fresh-today-bg: #fde4dc;
+  --fresh-today-fg: #9a2f0c;
+  --fresh-today-border: #e58a6b;
+  --fresh-soon-bg: #fcefcf;
+  --fresh-soon-fg: #6e4b00;
+  --fresh-soon-border: #d9b45a;
+  --fresh-week-bg: #e2f1e7;
+  --fresh-week-fg: #1f5e3d;
+  --fresh-week-border: #79b892;
+
+  /* Type */
+  --font-body: Inter, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 24px 48px -28px rgba(21, 33, 27, 0.35);
+  --content-max: 1200px;
+}

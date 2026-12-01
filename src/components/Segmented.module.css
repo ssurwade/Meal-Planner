@@ -1,0 +1,31 @@
+.group {
+  display: grid;
+  gap: 6px;
+}
+.segment {
+  min-height: 36px;
+  padding: 0 4px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1.5px solid var(--color-border);
+}
+.today {
+  background: var(--fresh-today-bg);
+  color: var(--fresh-today-fg);
+  border-color: var(--fresh-today-border);
+}
+.soon {
+  background: var(--fresh-soon-bg);
+  color: var(--fresh-soon-fg);
+  border-color: var(--fresh-soon-border);
+}
+.week {
+  background: var(--fresh-week-bg);
+  color: var(--fresh-week-fg);
+  border-color: var(--fresh-week-border);
+}
+

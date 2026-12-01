@@ -1,0 +1,36 @@
+.help {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.grid button {
+  text-transform: capitalize;
+}
+.add {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.addRow {
+  display: flex;
+  gap: 8px;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 14px;
+  border: 1.5px solid var(--color-border-input);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}

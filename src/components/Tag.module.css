@@ -1,0 +1,18 @@
+.tag {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.neutral {
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
+
+.positive {
+  background: var(--fresh-week-bg);
+  color: var(--fresh-week-fg);
+  font-weight: 600;
+}

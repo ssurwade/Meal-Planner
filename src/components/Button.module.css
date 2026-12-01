@@ -1,0 +1,81 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.button svg {
+  flex-shrink: 0;
+}
+
+/* Sizes */
+.lg {
+  height: 52px;
+  padding: 0 24px;
+  border-radius: var(--radius-md);
+}
+.md {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  gap: 6px;
+}
+.pill {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+}
+.block {
+  display: flex;
+  width: 100%;
+  padding: 0 12px;
+  border-radius: var(--radius-lg);
+  font-size: 16px;
+}
+
+/* Variants */
+.primary,
+.primary:hover {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+.primary:hover {
+  filter: brightness(0.94);
+}
+
+.secondary,
+.secondary:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border-control);
+}
+.secondary:hover {
+  background: var(--color-surface-muted);
+}
+
+.dark,
+.dark:hover {
+  background: var(--color-ink);
+  color: var(--color-text-on-dark);
+}
+
+.mint,
+.mint:hover {
+  background: var(--color-mint);
+  color: var(--color-ink);
+}
+.mint:hover {
+  filter: brightness(1.05);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: none;
+}

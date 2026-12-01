@@ -1,0 +1,30 @@
+.chip {
+  display: inline-block;
+  border-radius: var(--radius-pill);
+  line-height: 1.4;
+}
+
+.md {
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sm {
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.today {
+  background: var(--fresh-today-bg);
+  color: var(--fresh-today-fg);
+}
+.soon {
+  background: var(--fresh-soon-bg);
+  color: var(--fresh-soon-fg);
+}
+.week {
+  background: var(--fresh-week-bg);
+  color: var(--fresh-week-fg);
+}
